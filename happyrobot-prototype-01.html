@@ -929,9 +929,44 @@ header nav .nav-divider-dot{display:block;width:4px;height:4px;background:#999;b
  :is(body,body.game-presenting) #game-main #game-stage:not(.game-complete) .game-cinema-head{align-items:flex-start;flex-direction:column-reverse;gap:5px}
 }
 </style>
+<style>
+/* Chrome-inspired expandable tab group, using the case study's pale green and gray palette. */
+:root{--paper:#fff;--ink:#121212;--olive:#272727;--muted:#626262;--line:#d7d7d7;--light:#f3f3f3;--pale-accent:#f2f7e8}
+body>header{height:auto;min-height:66px;padding-top:11px;padding-bottom:11px;background:#fff;flex-wrap:wrap}
+body>header .prototype-nav{display:flex;align-items:center;justify-content:flex-end;gap:7px}
+body>header .prototype-stage-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+body>header .prototype-stage-nav .nav-tab{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:0;color:#121212;padding:7px 10px;border:1px solid transparent;border-radius:4px;background:transparent}
+body>header .prototype-stage-nav .nav-tab[aria-current="page"]{background:#f2f7e8;border-color:#dce5ce;color:#121212}
+body>header .prototype-stage-nav .nav-tab:hover{background:transparent}
+body>header .prototype-stage-nav .nav-tab[aria-current="page"]:hover{background:#f2f7e8}
+body>header .conversion-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0;border:0;background:transparent;border-radius:0}
+body>header .conversion-group #tab-conversion{background:transparent;border:1px solid transparent;color:#121212;border-radius:4px;padding:7px 10px}
+body>header .conversion-group #tab-conversion[aria-expanded="true"]{background:transparent;border-color:transparent;color:#121212}
+body>header .conversion-tabs{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+body>header .conversion-tabs[hidden]{display:none}
+body>header .conversion-tabs .nav-tab{font:500 11px/1.4 ui-monospace,monospace;padding:6px 9px;color:#121212;border:1px solid transparent;background:transparent;border-radius:4px}
+body>header .conversion-tabs .nav-tab[aria-current="page"],body>header .conversion-tabs .nav-tab[aria-current="page"]:hover{color:#121212;border-color:#dce5ce;background:#f2f7e8;box-shadow:none}
+body>header .conversion-tabs .nav-tab:not([aria-current="page"]):hover{background:transparent}
+body>header .nav-divider-dot{background:#a3a3a3}
+:is(#ad-main,#audit-main,#game-main,#ref-main) .headerline .mono{display:inline-block;padding:5px 8px;background:#f2f7e8;color:#121212;border-radius:2px;letter-spacing:.05em}
+:is(#ad-main,#audit-main,#game-main,#ref-main) .experiment-four :is(.mono,p,strong){color:#121212}
+@media(max-width:780px){body>header{justify-content:space-between}body>header .prototype-nav{justify-content:flex-start;width:100%}body>header .prototype-stage-nav{gap:4px}body>header .prototype-stage-nav .nav-tab{font-size:11px;padding:6px}body>header .conversion-group{max-width:100%}}
+</style>
 </head>
 <body>
-<header><div class="wordmark">Manufacturing Growth Lab<small>HappyRobot case study · Carey J. Flack</small></div><nav><button class="nav-tab" id="tab-ad" aria-current="page">01 / Ad experiment</button><button id="tab-simulator" hidden>Legacy simulator</button><button id="tab-lab" hidden>Legacy page lab</button><span class="nav-divider-dot" aria-hidden="true"></span><button class="nav-tab" id="tab-audit">02 / Website growth audit</button><span class="nav-divider-dot" aria-hidden="true"></span><button class="nav-tab" id="tab-game">03 / Play the shift</button><span class="nav-divider-dot" aria-hidden="true"></span><button class="nav-tab" id="tab-referral">04 / Partner referrals</button></nav></header>
+<header><div class="wordmark">Manufacturing Growth Lab<small>HappyRobot case study · Carey J. Flack</small></div><nav class="prototype-nav" aria-label="Growth prototypes">
+<div class="prototype-stage-nav" aria-label="Growth motion">
+<button class="nav-tab" id="tab-ad" aria-current="page">01 / Acquisition</button>
+<span class="nav-divider-dot" aria-hidden="true"></span>
+<div class="conversion-group"><button class="nav-tab" id="tab-conversion" aria-expanded="false" aria-controls="conversion-tabs" data-active="false" data-last="audit">02 / Conversion</button>
+<div id="conversion-tabs" class="conversion-tabs" role="group" aria-label="Conversion prototypes" hidden>
+<button class="nav-tab conversion-tab" id="tab-audit" aria-current="false">Website growth audit</button><button class="nav-tab conversion-tab" id="tab-game">Play the shift</button>
+</div></div>
+<span class="nav-divider-dot" aria-hidden="true"></span>
+<button class="nav-tab" id="tab-referral">03 / Distribution</button>
+</div>
+<button id="tab-simulator" hidden>Legacy simulator</button><button id="tab-lab" hidden>Legacy page lab</button>
+</nav></header>
 <main id="ad-main">
 <div class="headerline"><div><div class="mono">Acquisition / Phase 01 </div><h1>Find the story that moves buyers.</h1><p>The prototype turns passive ad clicks into active conviction—letting operators experience how HappyRobot handles complex workflows across legacy systems and share the proof internally before ever talking to Sales.</p></div></div>
 <section class="experiment-summary" aria-label="Experiment at a glance">
@@ -1018,7 +1053,7 @@ header nav .nav-divider-dot{display:block;width:4px;height:4px;background:#999;b
 </main>
 
 <main id="audit-main" hidden>
-<div class="headerline"><div><div class="mono">02 / Website growth audit</div><h1>Manufacturing landing page — Growth teardown.</h1><p>How might we make HappyRobot’s cutting-edge capabilities easier to understand, trust and evaluate? A directional review of the live manufacturing page, with quick wins and ideas to validate before investing in larger builds.</p></div></div>
+<div class="headerline"><div><div class="mono">Conversion / Website growth audit</div><h1>Manufacturing landing page — Growth teardown.</h1><p>How might we make HappyRobot’s cutting-edge capabilities easier to understand, trust and evaluate? A directional review of the live manufacturing page, with quick wins and ideas to validate before investing in larger builds.</p></div></div>
 <section class="experiment-summary" aria-label="Experiment at a glance">
 <div class="summary-kicker"><h2>Experiment at a glance</h2></div>
 <div class="summary-grid experiment-seven experiment-four">
@@ -1333,8 +1368,8 @@ function makeGif(){
   frame=original;draw(v);play();write(0x3b);return new Blob([Uint8Array.from(out)],{type:'image/gif'});
 }
 $('download').addEventListener('click',()=>{if(active===0)return;$('status').textContent='Preparing four-frame GIF…';setTimeout(()=>{try{const gif=makeGif(),url=URL.createObjectURL(gif),a=document.createElement('a');a.href=url;a.download='impossible-shift-variant-'+variants[active].letter.toLowerCase()+'.gif';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='Looping GIF exported.'}catch(e){$('status').textContent='Could not generate GIF. Try again.';console.error(e)}},30)});
-function showTab(sim){stopGameCall();const game=sim==='game',lab=sim==='lab',regular=sim===true,ref=sim==='referral',audit=sim==='audit';gameStop();$('ad-main').hidden=game||lab||regular||ref||audit;$('audit-main').hidden=!audit;$('ref-main').hidden=!ref;$('sim-main').hidden=!regular;$('lab-main').hidden=!lab;$('game-main').hidden=!game;$('tab-ad').setAttribute('aria-current',!game&&!lab&&!regular&&!ref&&!audit?'page':'false');$('tab-simulator').setAttribute('aria-current',regular?'page':'false');$('tab-lab').setAttribute('aria-current',lab?'page':'false');$('tab-game').setAttribute('aria-current',game?'page':'false');$('tab-referral').setAttribute('aria-current',ref?'page':'false');$('tab-audit').setAttribute('aria-current',audit?'page':'false');if(ref||audit){stop()}else if(lab||regular||game){stop();if(game){gameVertical()}else{const slot=$(lab?'lab-console-slot':'original-console-slot');const consoleNode=$('sim-console');slot.append(consoleNode);if(lab){consoleNode.hidden=false;renderLabVariant(active>0?active:1)}else{consoleNode.hidden=!shiftStarted;$('sim-landing').hidden=shiftStarted;$('sim-attribution').textContent='Selected message angle: '+variantLabel(variants[active]);}}}else if(active>0)play();window.scrollTo(0,0)}
-$('tab-ad').addEventListener('click',()=>showTab(false));$('back-ad').addEventListener('click',()=>showTab(false));$('tab-simulator').addEventListener('click',()=>showTab(true));$('cta').addEventListener('click',()=>{const attribution=variantLabel(variants[active]);showTab('game');$('game-strategy').hidden=true;const tag=$('game-attribution');tag.textContent='From '+attribution;tag.hidden=false;window.scrollTo(0,0)});
+function showTab(sim){stopGameCall();const game=sim==='game',lab=sim==='lab',regular=sim===true,ref=sim==='referral',audit=sim==='audit';gameStop();$('ad-main').hidden=game||lab||regular||ref||audit;$('audit-main').hidden=!audit;$('ref-main').hidden=!ref;$('sim-main').hidden=!regular;$('lab-main').hidden=!lab;$('game-main').hidden=!game;$('tab-ad').setAttribute('aria-current',!game&&!lab&&!regular&&!ref&&!audit?'page':'false');$('tab-simulator').setAttribute('aria-current',regular?'page':'false');$('tab-lab').setAttribute('aria-current',lab?'page':'false');$('tab-game').setAttribute('aria-current',game?'page':'false');$('tab-referral').setAttribute('aria-current',ref?'page':'false');$('tab-audit').setAttribute('aria-current',audit?'page':'false');const conversionActive=game||audit||lab||regular;const conversionTab=$('tab-conversion');conversionTab.dataset.active=String(conversionActive);conversionTab.setAttribute('aria-expanded',String(conversionActive));$('conversion-tabs').hidden=!conversionActive;if(game||audit)conversionTab.dataset.last=game?'game':'audit';if(ref||audit){stop()}else if(lab||regular||game){stop();if(game){gameVertical()}else{const slot=$(lab?'lab-console-slot':'original-console-slot');const consoleNode=$('sim-console');slot.append(consoleNode);if(lab){consoleNode.hidden=false;renderLabVariant(active>0?active:1)}else{consoleNode.hidden=!shiftStarted;$('sim-landing').hidden=shiftStarted;$('sim-attribution').textContent='Selected message angle: '+variantLabel(variants[active]);}}}else if(active>0)play();window.scrollTo(0,0)}
+$('tab-ad').addEventListener('click',()=>showTab(false));$('tab-conversion').addEventListener('click',()=>{const button=$('tab-conversion'),tabs=$('conversion-tabs');if(button.dataset.active==='true'){tabs.hidden=false;button.setAttribute('aria-expanded','true');return}const target=button.dataset.last==='game'?'tab-game':'tab-audit';$(target).click()});$('back-ad').addEventListener('click',()=>showTab(false));$('tab-simulator').addEventListener('click',()=>showTab(true));$('cta').addEventListener('click',()=>{const attribution=variantLabel(variants[active]);showTab('game');$('game-strategy').hidden=true;const tag=$('game-attribution');tag.textContent='From '+attribution;tag.hidden=false;window.scrollTo(0,0)});
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
 // The Impossible Shift: purely local scripted scenario; no real calls, tools or ERP writes.
 const shiftBeats=[
@@ -1723,6 +1758,7 @@ if(typeof location!=='undefined'){
  else if(location.hash==='#partner-referrals'){showTab('referral')}
  else if(location.hash==='#website-audit'||location.hash==='#manufacturing-audit'||/^#audit-(note|mark)-\d+[a-z]?$/.test(location.hash)){showTab('audit');const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
  else if(location.hash==='#ad-experiment'){showTab(false)}
+ else{showTab(false)}
 }
 document.querySelectorAll('[data-prototype-target]').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.prototypeTarget);target?.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}));
 </script></body></html>
